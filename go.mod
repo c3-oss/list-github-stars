@@ -1,6 +1,6 @@
 module github.com/c3-oss/list-github-stars
 
-go 1.26.2
+go 1.26.12
 
 require (
 	github.com/google/go-github/v76 v76.0.0
