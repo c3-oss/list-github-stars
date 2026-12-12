@@ -21,8 +21,8 @@ Do first:
 
 Rules:
 - Keep release triggers tag-based with v* tags.
-- Publish to ghcr.io/caian-org/list-github-stars only — never reintroduce Docker Hub publishing.
-- Daily-run consumes ghcr.io/caian-org/list-github-stars:latest. Any Docker image rename requires updating that workflow in the same change.
+- Publish to ghcr.io/c3-oss/list-github-stars only — never reintroduce Docker Hub publishing.
+- Daily-run consumes ghcr.io/c3-oss/list-github-stars:latest. Any Docker image rename requires updating that workflow in the same change.
 - Validate release config with goreleaser check (or devbox run release-check) and run goreleaser release --snapshot --clean before considering release changes done. Snapshot artifacts go in dist/ and must never be uploaded.
 - Keep CGO_ENABLED=0 and go-version-file: go.mod aligned across Dockerfile, .goreleaser.yaml, and CI workflows.
 

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/caian-org/list-github-stars/cmd/lgs/cli"
+	"github.com/c3-oss/list-github-stars/cmd/lgs/cli"
 )
 
 func main() {

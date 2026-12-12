@@ -1,4 +1,4 @@
-module github.com/caian-org/list-github-stars
+module github.com/c3-oss/list-github-stars
 
 go 1.26.2
 

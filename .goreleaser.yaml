@@ -21,9 +21,9 @@ builds:
       - arm64
     ldflags:
       - -s -w
-      - -X github.com/caian-org/list-github-stars/cmd/lgs/cli.ProgramVersion={{.Version}}
-      - -X github.com/caian-org/list-github-stars/cmd/lgs/cli.ProgramCommitSHA={{.Commit}}
-      - -X github.com/caian-org/list-github-stars/cmd/lgs/cli.ProgramBuildTime={{.Date}}
+      - -X github.com/c3-oss/list-github-stars/cmd/lgs/cli.ProgramVersion={{.Version}}
+      - -X github.com/c3-oss/list-github-stars/cmd/lgs/cli.ProgramCommitSHA={{.Commit}}
+      - -X github.com/c3-oss/list-github-stars/cmd/lgs/cli.ProgramBuildTime={{.Date}}
 
 archives:
   - id: default

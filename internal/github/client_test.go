@@ -12,7 +12,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/caian-org/list-github-stars/internal/github"
+	"github.com/c3-oss/list-github-stars/internal/github"
 )
 
 // repoFixture renders a single starred-repo JSON entry as returned by the

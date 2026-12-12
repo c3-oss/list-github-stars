@@ -7,7 +7,7 @@ import (
 
 	"github.com/urfave/cli/v3"
 
-	"github.com/caian-org/list-github-stars/internal/starlist"
+	"github.com/c3-oss/list-github-stars/internal/starlist"
 )
 
 const (

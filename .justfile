@@ -12,7 +12,7 @@ build program *extra_flags:
     #!/usr/bin/env bash
     set -euo pipefail
 
-    CLIPKG="github.com/caian-org/list-github-stars/cmd/{{ program }}/cli"
+    CLIPKG="github.com/c3-oss/list-github-stars/cmd/{{ program }}/cli"
     COMMIT_HASH="$(git rev-parse --short HEAD)"
     BUILD_TS="$(date -u '+%Y-%m-%dT%H:%M:%S')"
 

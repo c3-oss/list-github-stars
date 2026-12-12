@@ -12,7 +12,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/caian-org/list-github-stars/internal/starlist"
+	"github.com/c3-oss/list-github-stars/internal/starlist"
 )
 
 func TestRun_AuthenticatedUser_WritesMarkdown(t *testing.T) {
