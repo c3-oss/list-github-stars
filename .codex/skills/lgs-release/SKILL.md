@@ -43,7 +43,7 @@ current commit short SHA and a UTC timestamp.
 
 `Dockerfile` has three stages:
 
-- `build`     — `golang:1.26.2-bookworm`, source-built static binary.
+- `build`     — `golang:1.26.12-bookworm`, source-built static binary.
 - `local-runtime` — distroless, copies the binary from `build`. Used when
   you run `docker build .` without `--target`.
 - `goreleaser-runtime` — distroless, copies `linux/amd64/lgs` from the
