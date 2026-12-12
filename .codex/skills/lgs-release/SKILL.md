@@ -17,7 +17,7 @@ Releases are tag-driven. Pushing a `v*` tag runs
 - Build binaries for `linux/darwin/windows × amd64/arm64`, packaged as
   `tar.gz` (or `zip` on Windows), with `README.md` and `LICENSE*` bundled.
 - Publish a multi-stage Docker image to
-  `ghcr.io/caian-org/list-github-stars`, tagged as both `{{ .Tag }}` and
+  `ghcr.io/c3-oss/list-github-stars`, tagged as both `{{ .Tag }}` and
   `latest`, built from the `goreleaser-runtime` stage of `Dockerfile`.
 - Generate `checksums.txt` (SHA-256).
 - Generate a GitHub Release with grouped changelog (Features / Bug Fixes
@@ -78,7 +78,7 @@ devbox run release-snapshot
 
 1. Logs into GHCR with the workflow's `GITHUB_TOKEN` (read scope on the
    package).
-2. Runs `ghcr.io/caian-org/list-github-stars:latest` with `GITHUB_TOKEN`
+2. Runs `ghcr.io/c3-oss/list-github-stars:latest` with `GITHUB_TOKEN`
    set to the long-lived `AUTH_TOKEN` secret (which carries the gist
    write scope).
 3. Pipes the output into `my-github-stars.md`.

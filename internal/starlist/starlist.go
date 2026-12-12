@@ -6,8 +6,8 @@ import (
 	"io"
 	"os"
 
-	"github.com/caian-org/list-github-stars/internal/github"
-	"github.com/caian-org/list-github-stars/internal/render"
+	"github.com/c3-oss/list-github-stars/internal/github"
+	"github.com/c3-oss/list-github-stars/internal/render"
 )
 
 // Options configures a Run invocation.

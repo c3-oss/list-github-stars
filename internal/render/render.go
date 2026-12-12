@@ -8,7 +8,7 @@ import (
 
 	"github.com/gosimple/slug"
 
-	"github.com/caian-org/list-github-stars/internal/github"
+	"github.com/c3-oss/list-github-stars/internal/github"
 )
 
 // User identifies the GitHub user whose stars are being rendered.

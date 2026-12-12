@@ -11,14 +11,14 @@ and formatting the data into a nice Markdown document. You can see an
 example of the program's output
 [here](https://gist.github.com/upsetbit/ada2117bd8c73a1e94e49580fd5c7cf7).
 
-[gh-ci-shield]: https://img.shields.io/github/actions/workflow/status/caian-org/list-github-stars/ci.yml?label=ci&logo=github&style=flat-square
-[gh-ci-url]: https://github.com/caian-org/list-github-stars/actions/workflows/ci.yml
+[gh-ci-shield]: https://img.shields.io/github/actions/workflow/status/c3-oss/list-github-stars/ci.yml?label=ci&logo=github&style=flat-square
+[gh-ci-url]: https://github.com/c3-oss/list-github-stars/actions/workflows/ci.yml
 
-[gh-release-shield]: https://img.shields.io/github/actions/workflow/status/caian-org/list-github-stars/release.yml?label=release&logo=github&style=flat-square
-[gh-release-url]: https://github.com/caian-org/list-github-stars/actions/workflows/release.yml
+[gh-release-shield]: https://img.shields.io/github/actions/workflow/status/c3-oss/list-github-stars/release.yml?label=release&logo=github&style=flat-square
+[gh-release-url]: https://github.com/c3-oss/list-github-stars/actions/workflows/release.yml
 
-[tag-shield]: https://img.shields.io/github/tag/caian-org/list-github-stars.svg?logo=git&logoColor=FFF&style=flat-square
-[tag-url]: https://github.com/caian-org/list-github-stars/releases
+[tag-shield]: https://img.shields.io/github/tag/c3-oss/list-github-stars.svg?logo=git&logoColor=FFF&style=flat-square
+[tag-url]: https://github.com/c3-oss/list-github-stars/releases
 
 
 ### Usage
@@ -63,7 +63,7 @@ Images are published to GitHub Container Registry:
 ```sh
 docker run --rm \
     -e GITHUB_TOKEN="your-github-auth-token" \
-    ghcr.io/caian-org/list-github-stars:latest > my-stars.md
+    ghcr.io/c3-oss/list-github-stars:latest > my-stars.md
 ```
 
 
@@ -97,7 +97,7 @@ Releases are tag-driven. Pushing a `v*` tag runs
 
 - Multi-platform archives (`linux/darwin/windows × amd64/arm64`) attached
   to a GitHub Release.
-- A Docker image to `ghcr.io/caian-org/list-github-stars:<tag>` and
+- A Docker image to `ghcr.io/c3-oss/list-github-stars:<tag>` and
   `:latest`.
 
 A `daily-run` workflow rewrites a public gist with fresh output every day

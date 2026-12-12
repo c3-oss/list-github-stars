@@ -4,7 +4,7 @@
 
 `list-github-stars` is a Go CLI that lists a GitHub user's starred
 repositories as a Markdown document grouped by language. The repository is
-a single Go module (`github.com/caian-org/list-github-stars`); the binary
+a single Go module (`github.com/c3-oss/list-github-stars`); the binary
 entrypoint is `cmd/lgs/main.go` and all domain logic lives under
 `internal/`.
 
@@ -71,7 +71,7 @@ Conventional commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`,
 to `master`. Releases are cut by pushing a `v*` tag, which triggers
 `.github/workflows/release.yml` and goreleaser (`.goreleaser.yaml`) to
 publish multi-platform archives and a Docker image to
-`ghcr.io/caian-org/list-github-stars`. The image is consumed by
+`ghcr.io/c3-oss/list-github-stars`. The image is consumed by
 `.github/workflows/daily-run.yml` on a 03:00 UTC cron.
 
 ## Agent-Specific Instructions

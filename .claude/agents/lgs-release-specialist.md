@@ -34,9 +34,9 @@ recipes, or CLI version injection.
 ## Rules
 
 - Keep release triggers tag-based with `v*` tags.
-- Publish to `ghcr.io/caian-org/list-github-stars` only — never reintroduce
+- Publish to `ghcr.io/c3-oss/list-github-stars` only — never reintroduce
   Docker Hub publishing.
-- Daily-run consumes `ghcr.io/caian-org/list-github-stars:latest`. Any
+- Daily-run consumes `ghcr.io/c3-oss/list-github-stars:latest`. Any
   Docker image rename requires updating that workflow in the same change.
 - Validate release config with `goreleaser check` (or
   `devbox run release-check`) and run `goreleaser release --snapshot --clean`

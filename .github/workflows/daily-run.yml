@@ -27,7 +27,7 @@ jobs:
         run: |
           docker run --rm \
             -e GITHUB_TOKEN="$AUTH_TOKEN" \
-            ghcr.io/caian-org/list-github-stars:latest \
+            ghcr.io/c3-oss/list-github-stars:latest \
             > my-github-stars.md
 
           GH_TOKEN="$AUTH_TOKEN" gh gist edit ada2117bd8c73a1e94e49580fd5c7cf7 --add my-github-stars.md

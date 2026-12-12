@@ -10,7 +10,7 @@ implementation hygiene across the workspace.
 
 ## Repo Shape
 
-`list-github-stars` is a single-module Go project (`github.com/caian-org/list-github-stars`).
+`list-github-stars` is a single-module Go project (`github.com/c3-oss/list-github-stars`).
 The main binary is `cmd/lgs`, supported by repo-local packages in `internal/`.
 
 - `cmd/lgs/main.go` — minimal entrypoint that delegates to the CLI layer.
