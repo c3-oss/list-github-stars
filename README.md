@@ -1,8 +1,10 @@
-[![CI][gh-ci-shield]][gh-ci-url]
-[![Release][gh-release-shield]][gh-release-url]
+[![CI][ci-shield]][ci-url]
+[![Release][release-shield]][release-url]
 [![GitHub tag][tag-shield]][tag-url]
 
 # `list-github-stars`
+
+> turn your GitHub stars into a Markdown catalog
 
 <img src="icon.svg" height="240px" align="right"/>
 
@@ -11,17 +13,21 @@ and formatting the data into a nice Markdown document. You can see an
 example of the program's output
 [here](https://gist.github.com/upsetbit/ada2117bd8c73a1e94e49580fd5c7cf7).
 
-[gh-ci-shield]: https://img.shields.io/github/actions/workflow/status/c3-oss/list-github-stars/ci.yml?label=ci&logo=github&style=flat-square
-[gh-ci-url]: https://github.com/c3-oss/list-github-stars/actions/workflows/ci.yml
-
-[gh-release-shield]: https://img.shields.io/github/actions/workflow/status/c3-oss/list-github-stars/release.yml?label=release&logo=github&style=flat-square
-[gh-release-url]: https://github.com/c3-oss/list-github-stars/actions/workflows/release.yml
-
+[ci-shield]: https://img.shields.io/github/actions/workflow/status/c3-oss/list-github-stars/ci.yml?label=ci&logo=github&style=flat-square
+[ci-url]: https://github.com/c3-oss/list-github-stars/actions/workflows/ci.yml
+[release-shield]: https://img.shields.io/github/actions/workflow/status/c3-oss/list-github-stars/release.yml?label=release&logo=github&style=flat-square
+[release-url]: https://github.com/c3-oss/list-github-stars/actions/workflows/release.yml
 [tag-shield]: https://img.shields.io/github/tag/c3-oss/list-github-stars.svg?logo=git&logoColor=FFF&style=flat-square
-[tag-url]: https://github.com/c3-oss/list-github-stars/releases
+[tag-url]: https://github.com/c3-oss/list-github-stars/tags
 
 
-### Usage
+## Install
+
+Download the archive for your platform from [Releases](https://github.com/c3-oss/list-github-stars/releases).
+Extract `lgs` and place it in `./bin/` to follow the examples below.
+
+
+## Usage
 
 Authentication is made via [personal access tokens][pat]. Create a token,
 export it to the environment variable `GITHUB_TOKEN`, and run. Output is
@@ -56,7 +62,7 @@ output to other formats:
 [pandoc]: https://pandoc.org
 
 
-### Run with Docker
+## Run with Docker
 
 Images are published to GitHub Container Registry:
 
@@ -67,7 +73,7 @@ docker run --rm \
 ```
 
 
-### Build from source
+## Build from source
 
 This repo uses [`devbox`][devbox] + [`just`][just]. Inside `devbox shell`:
 
@@ -90,7 +96,7 @@ just release-snapshot       # local goreleaser dry-run into dist/
 [just]: https://github.com/casey/just
 
 
-### Releases
+## Releases
 
 Releases are tag-driven. Pushing a `v*` tag runs
 `.github/workflows/release.yml`, which uses GoReleaser to publish:
@@ -100,7 +106,7 @@ Releases are tag-driven. Pushing a `v*` tag runs
 - A Docker image to `ghcr.io/c3-oss/list-github-stars:<tag>` and
   `:latest`.
 
-A `daily-run` workflow rewrites a public gist with fresh output every day
+When enabled, the `daily-run` workflow rewrites a public gist with fresh output every day
 at 03:00 UTC, consuming the `:latest` image.
 
 
@@ -114,7 +120,7 @@ share, or do whatever you like with this project! [`^C ^V`][kopimi]
 [![License][cc-shield]][cc-url]
 
 [me]: https://github.com/upsetbit
-[cc-shield]: https://forthebadge.com/images/badges/cc-0.svg
-[cc-url]: http://creativecommons.org/publicdomain/zero/1.0
+[cc-shield]: .github/assets/cc-0.svg
+[cc-url]: https://creativecommons.org/publicdomain/zero/1.0/
 
 [kopimi]: https://kopimi.com
