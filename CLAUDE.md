@@ -9,12 +9,12 @@ file covers only what is specific to Claude Code or to quick orientation.
 
 1. `AGENTS.md` — canonical repository rules, structure, commands,
    testing, release, and agent-specific instructions.
-2. `.codex/skills/lgs-dev-workflow/SKILL.md` — default local workflow
+2. `.agents/skills/lgs-dev-workflow/SKILL.md` — default local workflow
    guidance for this repo.
 3. A subsystem skill when relevant:
-   - `.codex/skills/lgs-github-fetch/SKILL.md`
-   - `.codex/skills/lgs-markdown-render/SKILL.md`
-   - `.codex/skills/lgs-release/SKILL.md`
+   - `.agents/skills/lgs-github-fetch/SKILL.md`
+   - `.agents/skills/lgs-markdown-render/SKILL.md`
+   - `.agents/skills/lgs-release/SKILL.md`
 
 `AGENTS.md` is authoritative. If `CLAUDE.md` disagrees with it, follow
 `AGENTS.md` and reconcile this file in the same change set.
@@ -22,10 +22,9 @@ file covers only what is specific to Claude Code or to quick orientation.
 ## Claude Code Specifics
 
 - Use Claude Code's native subagent feature for delegated lanes when the
-  session policy allows it. Specialists live under `.claude/agents/`,
-  mirroring `.codex/agents/`.
-- Skills are not duplicated for Claude. The canonical home is
-  `.codex/skills/`; read skills from there.
+  session policy allows it. The definitions in `.claude/agents/` load
+  shared instructions from `.agents/agents/`.
+- `.claude/skills` links to `.agents/skills/` for skill discovery.
 - Claude Code settings live under `.claude/settings.json`. Hooks are
   currently empty.
 - Use the local checkout as the source of truth. Do not use GitHub API
@@ -34,7 +33,7 @@ file covers only what is specific to Claude Code or to quick orientation.
 - Serialize shared-checkout mutations to one owner: edits, generated
   output, patch application, staging, committing, rebasing, branch
   switching, and pushing.
-- After editing `AGENTS.md`, `.codex/skills/`, `.codex/agents/`, or
+- After editing `AGENTS.md`, `.agents/`, `.codex/agents/`, or
   `.claude/agents/`, update this file if the Claude-facing guidance
   changes.
 
@@ -74,20 +73,5 @@ High-traffic paths:
 - `internal/render/render.go` — Markdown rendering.
 - `internal/starlist/starlist.go` — orchestration glue.
 
-Skills (canonical, read from `.codex/skills/`):
-
-- `.codex/skills/lgs-dev-workflow/SKILL.md`
-- `.codex/skills/lgs-github-fetch/SKILL.md`
-- `.codex/skills/lgs-markdown-render/SKILL.md`
-- `.codex/skills/lgs-release/SKILL.md`
-
-Subagents (`.claude/agents/<name>.md` and `.codex/agents/<name>.toml`):
-
-- `lgs-architect` — cross-package design questions across `cmd/lgs/` and
-  `internal/{github,render,starlist}/`.
-- `lgs-renderer-specialist` — Markdown layout, slug disambiguation,
-  golden fixtures.
-- `lgs-release-specialist` — `.goreleaser.yaml`, Dockerfile, GHCR,
-  daily-run, version ldflags.
-- `lgs-test-reviewer` — read-only review for tests and release dry-run
-  coverage.
+See [Agent-Specific Instructions](AGENTS.md#agent-specific-instructions)
+for the specialist roles and when to use each one.
