@@ -77,11 +77,21 @@ publish multi-platform archives and a Docker image to
 ## Agent-Specific Instructions
 
 `AGENTS.md` is the canonical instruction layer for this repository.
-`CLAUDE.md` is a Claude Code pointer and quick reference. Local Codex
-skills live in `.codex/skills/`; Claude Code should read those skills
-from `.codex/skills/` rather than duplicating them under
-`.claude/skills/`. Specialist subagents are mirrored under
-`.codex/agents/` and `.claude/agents/`.
+`CLAUDE.md` is a Claude Code pointer and quick reference. Edit specialist
+instructions in `.agents/agents/<name>.md`. The native definitions in
+`.codex/agents/` and `.claude/agents/` point to those files. Codex allows
+two concurrent threads per session via `.codex/config.toml`.
+
+Shared skills live in `.agents/skills/`. Claude Code discovers them through
+the `.claude/skills` symlink. Start with `lgs-dev-workflow` and load the
+relevant skill for GitHub fetching, Markdown rendering or releases.
+
+| Specialist | When to use it |
+| --- | --- |
+| `lgs-architect` | Changes spanning packages or public contracts |
+| `lgs-renderer-specialist` | Markdown layout, anchor slugs and golden fixtures |
+| `lgs-release-specialist` | Releases, workflows, tooling and version metadata |
+| `lgs-test-reviewer` | Read-only review of tests and release validation |
 
 Two rules every agent must honour in this repo:
 

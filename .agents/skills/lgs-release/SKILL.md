@@ -16,17 +16,15 @@ Releases are tag-driven. Pushing a `v*` tag runs
 
 - Build binaries for `linux/darwin/windows × amd64/arm64`, packaged as
   `tar.gz` (or `zip` on Windows), with `README.md` and `LICENSE*` bundled.
-- Publish a multi-stage Docker image to
-  `ghcr.io/c3-oss/list-github-stars`, tagged as both `{{ .Tag }}` and
-  `latest`, built from the `goreleaser-runtime` stage of `Dockerfile`.
 - Generate `checksums.txt` (SHA-256).
 - Generate a GitHub Release with grouped changelog (Features / Bug Fixes
   / Others) filtered against `docs:` / `test:` / `chore:` / `ci:` and
   merge commits.
 
-The image is pulled by `.github/workflows/daily-run.yml` on the cron
-schedule, so any change to the published image name or tag scheme must be
-mirrored there.
+The release workflow then uses Docker Buildx to publish `linux/amd64` and
+`linux/arm64` images to `ghcr.io/c3-oss/list-github-stars` with the Git tag
+and `latest`. Keep `.github/workflows/daily-run.yml` in sync with the image
+name and tag scheme.
 
 ## Version Metadata
 
@@ -41,17 +39,10 @@ current commit short SHA and a UTC timestamp.
 
 ## Dockerfile Stages
 
-`Dockerfile` has three stages:
-
-- `build`     — `golang:1.26.12-bookworm`, source-built static binary.
-- `local-runtime` — distroless, copies the binary from `build`. Used when
-  you run `docker build .` without `--target`.
-- `goreleaser-runtime` — distroless, copies `linux/amd64/lgs` from the
-  build context (goreleaser injects the pre-built binary there).
-  `.goreleaser.yaml` selects this stage via
-  `flags: [--target=goreleaser-runtime]`.
-
-`CGO_ENABLED=0` is required everywhere — distroless static has no libc.
+The `build` stage uses `golang:1.26.12-bookworm` with `TARGETOS` and
+`TARGETARCH` to compile `/out/lgs`. The final `local-runtime` stage copies
+that binary into a distroless static image. Keep `CGO_ENABLED=0` for
+static linking.
 
 ## Validation
 
