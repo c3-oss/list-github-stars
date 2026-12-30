@@ -64,6 +64,13 @@ regenerate it.
 Run `just test-race` before opening a PR. CI runs the same plus
 golangci-lint and a `go mod tidy` check.
 
+## Issues, pull requests and the board
+
+Use the [`project-board`](.agents/skills/project-board/SKILL.md) skill when work
+is asked for, found, started, blocked, handed over or finished. It has the
+format of issues and pull requests, the labels and the cards on the board named
+in `.github/board`. Merge only when the owner says so explicitly.
+
 ## Commit & Pull Request Guidelines
 
 Conventional commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`,
